@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clinic Locator</title>
     <!-- XLSX Library -->
+    //Importing information from Google Sheets
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <!-- Font Awesome -->
     <link
@@ -71,8 +72,8 @@
         background-color: #fff;
         border-right: 1px solid #ddd;
         overflow-y: auto;
-        position: relative; /* For collapsible sidebar */
-        transition: width 0.3s ease; /* Smooth transition for collapsing */
+        position: relative; 
+        transition: width 0.3s ease;
       }
 
       .filters h3 {
@@ -145,7 +146,6 @@
         display: block;
       }
 
-      /* Sidebar Toggle Button Styles */
       .sidebar-toggle {
         position: fixed;
         top: 80px;
@@ -179,7 +179,7 @@
       .sidebar-toggle.collapsed .diamond-arrow {
         transform: scaleX(-1);
       }
-      /* Sidebar collapsed state */
+
       .filters.collapsed {
         width: 0 !important;
         padding: 0 !important;
@@ -187,11 +187,11 @@
         border: none !important;
         min-width: 0 !important;
       }
-      /* Hide sidebar content when collapsed */
+
       .filters.collapsed > *:not(#toggle-sidebar) {
         display: none !important;
       }
-      /* Remove old toggle button styles */
+      
       #toggle-sidebar {
         all: unset;
       }
@@ -302,12 +302,10 @@
       let markers = [];
       let LOCATIONS = [];
       let userLocation = null;
-      let searchMarker = null; // For the blue star marker
-      let activePopup = null; // Keep track of the currently open popup
-      let sidebarCollapsed = false; // Track sidebar state
-      // Store the last searched location for distance filtering
+      let searchMarker = null; 
+      let activePopup = null; 
+      let sidebarCollapsed = false; 
       let lastSearchLatLng = null;
-      // Store the last loaded raw locations for filtering
       let RAW_LOCATIONS = [];
       async function fetchLocations() {
         const response = await fetch(
@@ -854,7 +852,7 @@
 });
     </script>
     <!-- Google Maps API with callback to initMap -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCI2LarPfixdyfgswYiXuTdwhp6KysE9xw&libraries=places,geometry&callback=initMap" async defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=/*YOUR_API_KEY*/&libraries=places,geometry&callback=initMap" async defer></script>
   </body>
 </html>
 
